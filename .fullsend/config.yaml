@@ -13,6 +13,10 @@ agents:
     - name: triage
       model: gateway/rits/zai-org/glm-5-3
       effort: high
+      harness:
+        env:
+            runner:
+                FULLSEND_DIR: ${FULLSEND_DIR}
     - name: code
       model: gateway/rits/zai-org/glm-5-3
       effort: high
