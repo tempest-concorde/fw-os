@@ -48,8 +48,11 @@ Route issues to the repo that owns the affected code — not in the repo where y
 found the problem:
 
 - **Fullsend agents**: do not run `gh issue create` — the sandbox's GitHub
-  access is read-only. Route cross-repo work through triage (`split` /
-  `move_to`), which may target the other public Flight Wall repos. fw-gsd is
+  access is read-only. Route cross-repo work through triage `split` /
+  prerequisite creation, which may target the other public Flight Wall repos.
+  Cross-repo `move` is unreliable (the destination cross-link fails with
+  repo-scoped tokens); a human transfers misfiled issues with
+  `gh issue transfer`. fw-gsd is
   private and operator-driven: draft the issue in a comment for a human to
   file.
 - **Humans / local agent sessions**:
