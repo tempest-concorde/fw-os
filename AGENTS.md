@@ -27,9 +27,12 @@ containers (readsb/fr24feed/status), cert renewal, secret sync. CI:
   GSD system (`.planning/`) is frozen — do not create or follow GSD artifacts.
 - Authority order: the fw-gsd constitution
   (https://github.com/tempest-concorde/fw-gsd/blob/main/.specify/memory/constitution.md)
-  → specs → plans → tasks.
-- Current status:
+  → specs → plans → tasks. Current status:
   https://github.com/tempest-concorde/fw-gsd/blob/main/current_status.md
+- **fw-gsd is private**: fullsend agents cannot read it at run time. This
+  AGENTS.md carries the cross-repo context; paste any relevant fw-gsd
+  spec/plan/constitution excerpt into the issue when filing. Never make a
+  fw-gsd link the only source of task context.
 
 ## Implementation: fullsend by default
 
@@ -41,12 +44,19 @@ containers (readsb/fr24feed/status), cert renewal, secret sync. CI:
 
 ## Issue routing (fullsend is repo-scoped)
 
-File issues in the repo that owns the affected code — not in the repo where you
+Route issues to the repo that owns the affected code — not in the repo where you
 found the problem:
 
-    gh issue create -R tempest-concorde/<repo> --title "..." --body "..."
+- **Fullsend agents**: do not run `gh issue create` — the sandbox's GitHub
+  access is read-only. Route cross-repo work through triage (`split` /
+  `move_to`), which may target the other public Flight Wall repos. fw-gsd is
+  private and operator-driven: draft the issue in a comment for a human to
+  file.
+- **Humans / local agent sessions**:
 
-- Spec/plan/task/constitution gaps → fw-gsd
+      gh issue create -R tempest-concorde/<repo> --title "..." --body "..."
+
+- Spec/plan/task/constitution gaps → fw-gsd (a human files it)
 - Base image, Tailscale, WiFi, node-exporter → fedora-bootc-pi
 - Quadlets, ADS-B containers, secrets, cert renewal, OS build → fw-os
 - API, auth, LED control, web UI, Go module vulns → fw-app
